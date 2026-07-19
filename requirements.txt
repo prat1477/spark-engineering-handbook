@@ -1,0 +1,8 @@
+# Documentation tooling for the Spark Engineering Handbook.
+# Install with:  pip install -r requirements.txt
+#
+# These power local preview + search (R1) and the published site (Workstream D).
+# Markdown linting uses markdownlint-cli2 via npx (Node), not pip.
+
+mkdocs-material>=9.5,<10   # theme + built-in client-side search + mermaid
+mike>=2.1,<3               # versioned publishing (used in Workstream D)

@@ -1,0 +1,133 @@
+# ---------------------------------------------------------------------------
+# MkDocs configuration (future publishing).
+#
+# This file is intentionally committed NOW so the publishing path is designed
+# up front, even though the handbook content will be written later. It uses the
+# Material for MkDocs theme, which gives search, navigation, versioning
+# (via `mike`), and Mermaid diagram rendering out of the box.
+#
+# Nothing here needs to run for the repository to be useful on GitHub — the
+# docs render as plain Markdown. When we are ready to publish:
+#
+#   pip install mkdocs-material mike
+#   mkdocs serve      # local preview at http://127.0.0.1:8000
+#   mike deploy 1.0 latest --update-aliases && mike set-default latest
+# ---------------------------------------------------------------------------
+
+site_name: Spark Engineering Handbook
+site_description: A long-term, versioned handbook for engineering with Apache Spark.
+site_author: Spark Engineering Handbook contributors
+copyright: "CC BY 4.0 — Spark Engineering Handbook contributors"
+
+docs_dir: docs
+
+# Link/anchor integrity across the whole repo is owned by scripts/check_links.py
+# (validated in CI), because the docs intentionally link to repo-root files such
+# as standards/, CONTRIBUTING.md, and templates/ that live OUTSIDE docs_dir and
+# therefore cannot be resolved by MkDocs alone. We downgrade those to info so a
+# strict build still catches real problems (a nav entry pointing at a missing
+# file, bad Markdown, config errors) without failing on intentional out-of-tree
+# links.
+validation:
+  nav:
+    omitted_files: info
+    not_found: warn
+    absolute_links: warn
+  links:
+    not_found: info
+    anchors: info
+    absolute_links: info
+    unrecognized_links: info
+
+theme:
+  name: material
+  features:
+    - navigation.instant
+    - navigation.tracking
+    - navigation.sections
+    - navigation.top
+    - navigation.indexes
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - search.share
+    - content.code.copy
+    # - content.action.edit   # re-enable once repo_url/edit_uri are set (Workstream D)
+  palette:
+    - scheme: default
+      primary: deep orange
+      accent: orange
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - scheme: slate
+      primary: deep orange
+      accent: orange
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+
+plugins:
+  - search
+  # `mike` manages multiple published versions of the site.
+  # Enable once the first version is cut. See standards/versioning-strategy.md
+  # - mike
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.snippets
+
+# The `mike` version selector is enabled in Workstream D, once versions are
+# published. Left commented so local builds don't look for a versions.json.
+# extra:
+#   version:
+#     provider: mike
+
+# Navigation. Keep this in sync with docs/ so `mkdocs build --strict` passes
+# (strict fails if a page is missing from the nav). New modules add a block
+# under their book.
+nav:
+  - Home: index.md
+  - Books:
+      - Overview: books/index.md
+      - Engineering Mastery:
+          - books/01-engineering-mastery/index.md
+          - "Module 1 — Architecture & Execution":
+              - books/01-engineering-mastery/module-01-spark-architecture/index.md
+              - Why Spark: books/01-engineering-mastery/module-01-spark-architecture/01-why-spark.md
+              - Hadoop vs. Spark: books/01-engineering-mastery/module-01-spark-architecture/02-hadoop-vs-spark.md
+              - Driver, executors, and worker nodes: books/01-engineering-mastery/module-01-spark-architecture/03-driver-executors-and-worker-nodes.md
+              - SparkSession vs. SparkContext: books/01-engineering-mastery/module-01-spark-architecture/04-sparksession-vs-sparkcontext.md
+              - Lazy evaluation: books/01-engineering-mastery/module-01-spark-architecture/05-lazy-evaluation.md
+              - DataFrames: books/01-engineering-mastery/module-01-spark-architecture/06-dataframes.md
+              - Jobs, stages, and tasks: books/01-engineering-mastery/module-01-spark-architecture/07-jobs-stages-and-tasks.md
+              - DAG scheduler: books/01-engineering-mastery/module-01-spark-architecture/08-dag-scheduler.md
+              - Task scheduler: books/01-engineering-mastery/module-01-spark-architecture/09-task-scheduler.md
+              - End-to-end execution: books/01-engineering-mastery/module-01-spark-architecture/10-end-to-end-execution.md
+              - Spark UI basics: books/01-engineering-mastery/module-01-spark-architecture/11-spark-ui-basics.md
+              - Partitions: books/01-engineering-mastery/module-01-spark-architecture/12-partitions.md
+      - Interview Revision Guide: books/02-interview-revision-guide/index.md
+      - Production Playbook: books/03-production-playbook/index.md
+      - Interview Cheat Sheet: books/04-interview-cheat-sheet/index.md
+  - Reference:
+      - Overview: 90-reference/index.md
+      - Glossary: 90-reference/glossary.md
+  - Decisions:
+      - Overview: adr/index.md
+      - "ADR-0001: Numbered sections & MADR": adr/0001-use-numbered-sections-and-madr.md
+      - "ADR-0002: Four-book architecture": adr/0002-four-book-architecture.md
+      - "ADR-0003: Module/lesson content model": adr/0003-module-lesson-content-model.md

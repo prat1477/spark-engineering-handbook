@@ -1,0 +1,16 @@
+# Code owners for the Spark Engineering Handbook.
+# These owners are automatically requested for review on matching paths.
+# Replace the placeholder handles with real GitHub teams/users when the repo
+# is pushed to a remote.
+
+# Default owner for everything
+*                       @spark-handbook/maintainers
+
+# The documentation system itself (standards) needs architect sign-off
+/standards/             @spark-handbook/doc-architects
+/templates/             @spark-handbook/doc-architects
+/.github/               @spark-handbook/doc-architects
+
+# Reference material (glossary, ADRs) is curated
+/docs/90-reference/     @spark-handbook/maintainers
+/docs/adr/              @spark-handbook/doc-architects

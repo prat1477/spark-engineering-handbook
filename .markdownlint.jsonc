@@ -1,0 +1,39 @@
+{
+  // markdownlint configuration for the Spark Engineering Handbook.
+  // Enforces the Markdown standards documented in standards/markdown-standards.md.
+  // Run locally with:  npx markdownlint-cli2 "**/*.md"
+  "default": true,
+
+  // MD013 (line length): prose uses one-sentence-per-line, so hard wrapping is
+  // not enforced. Tables and code blocks are exempt regardless.
+  "MD013": false,
+
+  // MD024: allow duplicate headings when nested under different parents
+  // (e.g. repeated "Example" headings inside a changelog).
+  "MD024": { "siblings_only": true },
+
+  // MD033: inline HTML is allowed but discouraged. Permit a small allow-list
+  // used for diagrams, callouts, and anchors.
+  "MD033": { "allowed_elements": ["br", "details", "summary", "sub", "sup", "kbd", "img", "a"] },
+
+  // MD041: first line need not be a top-level heading because pages carry YAML
+  // front matter before the H1.
+  "MD041": false,
+
+  // MD025: pages carry a YAML front-matter `title` AND a body H1 by design
+  // (see standards/markdown-standards.md#page-anatomy). Disable front-matter
+  // title detection so the single body H1 is the one and only title.
+  "MD025": { "front_matter_title": "" },
+
+  // MD046: code blocks must always be fenced (```), never indented.
+  "MD046": { "style": "fenced" },
+
+  // MD048: fenced code blocks use backticks, not tildes.
+  "MD048": { "style": "backtick" },
+
+  // MD004: unordered lists use a hyphen.
+  "MD004": { "style": "dash" },
+
+  // MD007: nested list indentation of 2 spaces.
+  "MD007": { "indent": 2 }
+}

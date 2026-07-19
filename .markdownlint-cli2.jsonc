@@ -1,0 +1,16 @@
+{
+  // markdownlint-cli2 runner options. Lint RULES live in .markdownlint.jsonc
+  // (both files are auto-discovered and merged). This file only controls which
+  // paths are linted so local runs match CI.
+  "globs": ["**/*.md"],
+  "ignores": [
+    ".venv",
+    ".venv/**",
+    "venv",
+    "venv/**",
+    "node_modules",
+    "node_modules/**",
+    "site",
+    "site/**"
+  ]
+}

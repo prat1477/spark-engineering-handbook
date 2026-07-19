@@ -1,0 +1,52 @@
+# ---------------------------------------------------------------------------
+# Spark Engineering Handbook - .gitignore
+# This is a documentation repository. Keep it clean of build artifacts,
+# editor cruft, and generated output. Diagram *sources* are committed;
+# large rendered binaries are generally exported into assets/diagrams/exports.
+# ---------------------------------------------------------------------------
+
+# OS files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Editor / IDE (Cursor & VS Code local state)
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.shared.json
+.idea/
+*.swp
+*.swo
+*~
+
+# Documentation site build output (future publishing)
+/site/
+/public/
+/.cache/
+/build/
+
+# Python tooling (if MkDocs / linters are used locally)
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Node tooling (if markdownlint / prettier are run via npm)
+node_modules/
+package-lock.json
+npm-debug.log*
+yarn-error.log
+
+# Temp / scratch
+*.tmp
+*.log
+/tmp/
+/scratch/
+
+# Draw.io backup / lock files (keep the .drawio source, drop backups)
+*.bkp
+*.dtmp
