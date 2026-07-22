@@ -11,6 +11,15 @@ for documentation. See [changelog strategy](standards/changelog-strategy.md) and
 
 ### Added
 
+- **Module 2 — Spark APIs and Query Execution Internals** started in
+  [Book 1](docs/books/01-engineering-mastery/module-02-apis-and-execution-internals/index.md):
+  Lesson 1, [Evolution of Spark APIs](docs/books/01-engineering-mastery/module-02-apis-and-execution-internals/01-evolution-of-spark-apis.md)
+  (RDD → DataFrame → Dataset, the Catalyst/QueryExecution pipeline, physical
+  plans, `InternalRow`/`UnsafeRow`, the PySpark execution path, and shuffle/skew).
+- Expanded the [glossary](docs/90-reference/glossary.md) with 12 terms introduced
+  by Module 2: Adaptive Query Execution (AQE), Data skew, Dataset, Encoder,
+  InternalRow, Lineage, Logical plan, Physical plan, Query execution, RDD,
+  Shuffle, and UnsafeRow.
 - **Full-text search (RAG roadmap R1).** Pinned docs tooling in
   [`requirements.txt`](requirements.txt) and completed the
   [`mkdocs.yml`](mkdocs.yml) navigation so `make serve` / a strict build produce

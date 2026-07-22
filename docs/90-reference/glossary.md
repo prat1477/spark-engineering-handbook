@@ -6,7 +6,7 @@ audience: all
 tags: [glossary, reference]
 owner: "@spark-handbook/maintainers"
 created: 2026-07-09
-updated: 2026-07-17
+updated: 2026-07-21
 ---
 
 # Glossary
@@ -47,10 +47,19 @@ Each entry uses this shape:
 
 **See also:** [Transformation](#transformation) · [Job](#job) · [Deep dive](../books/01-engineering-mastery/module-01-spark-architecture/05-lazy-evaluation.md)
 
+### Adaptive Query Execution (AQE)
+
+> A Spark feature that re-optimizes a query at runtime using actual statistics
+> gathered during execution — for example coalescing shuffle partitions,
+> switching join strategies, and splitting skewed partitions.
+
+**See also:** [Catalyst](#catalyst) · [Shuffle](#shuffle) · [Data skew](#data-skew) · [Deep dive](../books/01-engineering-mastery/module-02-apis-and-execution-internals/01-evolution-of-spark-apis.md)
+
 ### Catalyst
 
 > Spark's query optimizer. It turns a logical plan into an optimized physical
-> plan before execution is scheduled.
+> plan before execution is scheduled. Catalyst plans and optimizes; it never
+> touches the data itself.
 
 **See also:** [DAG scheduler](#dag-scheduler) · [DataFrame](#dataframe) · [Deep dive](../books/01-engineering-mastery/module-01-spark-architecture/10-end-to-end-execution.md)
 
@@ -62,12 +71,28 @@ Each entry uses this shape:
 
 **See also:** [Task scheduler](#task-scheduler) · [Stage](#stage) · [Deep dive](../books/01-engineering-mastery/module-01-spark-architecture/08-dag-scheduler.md)
 
+### Data skew
+
+> An uneven distribution of data across partitions, where one key (or a few keys)
+> has far more rows than the rest, so a single [task](#task) does most of the work
+> and dominates the stage's runtime. Adding executors does not fix it.
+
+**See also:** [Shuffle](#shuffle) · [Partition](#partition) · [Deep dive](../books/01-engineering-mastery/module-02-apis-and-execution-internals/01-evolution-of-spark-apis.md)
+
 ### DataFrame
 
 > A distributed collection of rows with a schema, represented as a logical plan
 > rather than materialized data. It is the primary high-level API surface.
 
 **See also:** [Lazy evaluation](#lazy-evaluation) · [SparkSession](#sparksession) · [Deep dive](../books/01-engineering-mastery/module-01-spark-architecture/06-dataframes.md)
+
+### Dataset
+
+> A typed, distributed collection available in Scala and Java that keeps
+> [Catalyst](#catalyst) optimization while adding compile-time type safety through
+> [encoders](#encoder). PySpark exposes [DataFrames](#dataframe) instead.
+
+**See also:** [DataFrame](#dataframe) · [Encoder](#encoder) · [Deep dive](../books/01-engineering-mastery/module-02-apis-and-execution-internals/01-evolution-of-spark-apis.md)
 
 ### Driver
 
@@ -77,6 +102,14 @@ Each entry uses this shape:
 
 **See also:** [Executor](#executor) · [Worker node](#worker-node) · [Deep dive](../books/01-engineering-mastery/module-01-spark-architecture/03-driver-executors-and-worker-nodes.md)
 
+### Encoder
+
+> The mechanism a [Dataset](#dataset) uses to convert between JVM objects and
+> Spark's internal binary row format, enabling type safety without giving up
+> Catalyst optimization.
+
+**See also:** [Dataset](#dataset) · [UnsafeRow](#unsaferow) · [Deep dive](../books/01-engineering-mastery/module-02-apis-and-execution-internals/01-evolution-of-spark-apis.md)
+
 ### Executor
 
 > A process that runs [tasks](#task), processes [partitions](#partition), caches
@@ -84,6 +117,13 @@ Each entry uses this shape:
 > processes exactly one partition.
 
 **See also:** [Driver](#driver) · [Worker node](#worker-node) · [Deep dive](../books/01-engineering-mastery/module-01-spark-architecture/03-driver-executors-and-worker-nodes.md)
+
+### InternalRow
+
+> The interface Spark uses to represent a row of data internally during
+> execution. Its high-performance implementation is [UnsafeRow](#unsaferow).
+
+**See also:** [UnsafeRow](#unsaferow) · [Physical plan](#physical-plan) · [Deep dive](../books/01-engineering-mastery/module-02-apis-and-execution-internals/01-evolution-of-spark-apis.md)
 
 ### Job
 
@@ -99,6 +139,22 @@ Each entry uses this shape:
 
 **See also:** [Transformation](#transformation) · [Action](#action) · [Deep dive](../books/01-engineering-mastery/module-01-spark-architecture/05-lazy-evaluation.md)
 
+### Lineage
+
+> The recorded chain of [transformations](#transformation) that produced a
+> dataset. Spark uses lineage to recompute lost [partitions](#partition), which is
+> how it provides fault tolerance without replicating data.
+
+**See also:** [RDD](#rdd) · [Transformation](#transformation) · [Deep dive](../books/01-engineering-mastery/module-02-apis-and-execution-internals/01-evolution-of-spark-apis.md)
+
+### Logical plan
+
+> A high-level, unoptimized description of _what_ a query computes, built from
+> [transformations](#transformation). [Catalyst](#catalyst) optimizes it into a
+> [physical plan](#physical-plan) that describes _how_ to run it.
+
+**See also:** [Physical plan](#physical-plan) · [Catalyst](#catalyst) · [Deep dive](../books/01-engineering-mastery/module-02-apis-and-execution-internals/01-evolution-of-spark-apis.md)
+
 ### Partition
 
 > A chunk of a distributed dataset. Each partition is processed by exactly one
@@ -106,6 +162,40 @@ Each entry uses this shape:
 > partitions at runtime.
 
 **See also:** [Task](#task) · [Executor](#executor) · [Deep dive](../books/01-engineering-mastery/module-01-spark-architecture/12-partitions.md)
+
+### Physical plan
+
+> The executable description of a query that [Catalyst](#catalyst) produces from
+> the optimized [logical plan](#logical-plan). Executing it (via
+> `SparkPlan.doExecute()`) is what creates the [RDD](#rdd) of rows.
+
+**See also:** [Logical plan](#logical-plan) · [Query execution](#query-execution) · [Deep dive](../books/01-engineering-mastery/module-02-apis-and-execution-internals/01-evolution-of-spark-apis.md)
+
+### Query execution
+
+> The pipeline that turns a query into runnable work: parsed logical plan →
+> analyzed logical plan → optimized logical plan → [physical plan](#physical-plan).
+> The [RDD](#rdd) is created only after the physical plan.
+
+**See also:** [Catalyst](#catalyst) · [Physical plan](#physical-plan) · [Deep dive](../books/01-engineering-mastery/module-02-apis-and-execution-internals/01-evolution-of-spark-apis.md)
+
+### RDD
+
+> Resilient Distributed Dataset — Spark's low-level abstraction. It stores
+> [lineage](#lineage), partitions, dependencies, and the function to compute each
+> partition, but not the data itself (unless cached). Higher-level
+> [DataFrames](#dataframe) compile down to an `RDD[InternalRow]`.
+
+**See also:** [Lineage](#lineage) · [DataFrame](#dataframe) · [Deep dive](../books/01-engineering-mastery/module-02-apis-and-execution-internals/01-evolution-of-spark-apis.md)
+
+### Shuffle
+
+> The redistribution of data across the cluster so that rows with matching keys
+> become colocated on the same [partition](#partition). Required for operations
+> like `groupBy`, `reduceByKey`, `repartition`, and most joins; it is expensive
+> because it writes to disk and moves data over the network.
+
+**See also:** [Data skew](#data-skew) · [Stage](#stage) · [Deep dive](../books/01-engineering-mastery/module-02-apis-and-execution-internals/01-evolution-of-spark-apis.md)
 
 ### SparkContext
 
@@ -150,6 +240,14 @@ Each entry uses this shape:
 > [action](#action) runs.
 
 **See also:** [Action](#action) · [Lazy evaluation](#lazy-evaluation) · [Deep dive](../books/01-engineering-mastery/module-01-spark-architecture/05-lazy-evaluation.md)
+
+### UnsafeRow
+
+> The high-performance implementation of [InternalRow](#internalrow): a compact
+> binary layout (part of the Tungsten engine) that stores a row in a contiguous
+> region of memory to reduce object overhead and improve CPU-cache efficiency.
+
+**See also:** [InternalRow](#internalrow) · [Encoder](#encoder) · [Deep dive](../books/01-engineering-mastery/module-02-apis-and-execution-internals/01-evolution-of-spark-apis.md)
 
 ### Worker node
 

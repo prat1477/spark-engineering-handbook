@@ -120,6 +120,9 @@ nav:
               - End-to-end execution: books/01-engineering-mastery/module-01-spark-architecture/10-end-to-end-execution.md
               - Spark UI basics: books/01-engineering-mastery/module-01-spark-architecture/11-spark-ui-basics.md
               - Partitions: books/01-engineering-mastery/module-01-spark-architecture/12-partitions.md
+          - "Module 2 — APIs & Execution Internals":
+              - books/01-engineering-mastery/module-02-apis-and-execution-internals/index.md
+              - Evolution of Spark APIs: books/01-engineering-mastery/module-02-apis-and-execution-internals/01-evolution-of-spark-apis.md
       - Interview Revision Guide: books/02-interview-revision-guide/index.md
       - Production Playbook: books/03-production-playbook/index.md
       - Interview Cheat Sheet: books/04-interview-cheat-sheet/index.md

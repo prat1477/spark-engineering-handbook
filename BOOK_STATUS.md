@@ -14,7 +14,7 @@ started, integrated, or refactored. It is the operational companion to
 
 | # | Book | Version | Stage | Chapters completed | Lessons integrated |
 | --- | --- | --- | --- | --- | --- |
-| 1 | [Engineering Mastery](docs/books/01-engineering-mastery/index.md) | 0.2.0 | Drafting | 0 / 31 | 12 |
+| 1 | [Engineering Mastery](docs/books/01-engineering-mastery/index.md) | 0.3.0 | Drafting | 0 / 31 | 13 |
 | 2 | [Interview Revision Guide](docs/books/02-interview-revision-guide/index.md) | 0.1.0 | Scaffold | 0 / 19 | 0 |
 | 3 | [Production Playbook](docs/books/03-production-playbook/index.md) | 0.1.0 | Scaffold | 0 / 25 | 0 |
 | 4 | [Interview Cheat Sheet](docs/books/04-interview-cheat-sheet/index.md) | 0.1.0 | Scaffold | 0 / 14 | 0 |
@@ -25,14 +25,16 @@ Stages: `Scaffold` (TOC only) → `Drafting` → `Review` → `Stable`.
 
 ## Book 1 — Engineering Mastery
 
-- **Version:** 0.2.0
+- **Version:** 0.3.0
 - **Modules integrated:**
   [Module 1 — Spark Architecture and Execution Fundamentals](docs/books/01-engineering-mastery/module-01-spark-architecture/index.md)
-  (12 lessons).
-- **Completed chapters:** _None fully complete yet (Module 1 lessons map to
-  Chapters 1, 3, 4, 5, 9, 19, and 20)._
-- **Lessons integrated:** _12 — the Module 1 lessons._
-- **Pending lessons:** _The remaining chapters — see the
+  (12 lessons) and
+  [Module 2 — Spark APIs and Query Execution Internals](docs/books/01-engineering-mastery/module-02-apis-and-execution-internals/index.md)
+  (1 lesson so far).
+- **Completed chapters:** _None fully complete yet (integrated lessons map to
+  Chapters 1, 3, 4, 5, 7, 8, 9, 19, 20, and 24)._
+- **Lessons integrated:** _13 — the 12 Module 1 lessons plus Module 2 Lesson 1._
+- **Pending lessons:** _The remaining chapters and Module 2 lessons — see the
   [table of contents](docs/books/01-engineering-mastery/index.md)._
 
 ## Book 2 — Interview Revision Guide

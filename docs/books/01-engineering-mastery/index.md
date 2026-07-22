@@ -6,7 +6,7 @@ audience: practitioner
 tags: [book, mastery, toc, curriculum]
 owner: "@spark-handbook/maintainers"
 created: 2026-07-09
-updated: 2026-07-17
+updated: 2026-07-21
 ---
 
 # Book 1 — Spark Engineering Mastery
@@ -29,6 +29,7 @@ conceptual chapter map below (see
 | Module | Lessons | Covers |
 | --- | --- | --- |
 | [Module 1 — Spark Architecture and Execution Fundamentals](module-01-spark-architecture/index.md) | 12 | Parts I–II (plus intro to APIs, Spark UI, partitions) |
+| [Module 2 — Spark APIs and Query Execution Internals](module-02-apis-and-execution-internals/index.md) | 1 | Ch 7–9, 20, 24 (API evolution, Catalyst, plans, shuffle, skew) |
 
 _Further modules are added here as they are authored._
 
