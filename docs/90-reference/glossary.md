@@ -6,7 +6,7 @@ audience: all
 tags: [glossary, reference]
 owner: "@spark-handbook/maintainers"
 created: 2026-07-09
-updated: 2026-07-21
+updated: 2026-07-22
 ---
 
 # Glossary
@@ -54,6 +54,24 @@ Each entry uses this shape:
 > switching join strategies, and splitting skewed partitions.
 
 **See also:** [Catalyst](#catalyst) · [Shuffle](#shuffle) · [Data skew](#data-skew) · [Deep dive](../books/01-engineering-mastery/module-02-apis-and-execution-internals/01-evolution-of-spark-apis.md)
+
+### Broadcast join
+
+> A join strategy in which the small side is copied in full to every
+> [executor](#executor) so the large side is joined locally without a
+> [shuffle](#shuffle). Chosen automatically below
+> `spark.sql.autoBroadcastJoinThreshold` (default 10 MiB), or forced with a
+> `broadcast()` hint.
+
+**See also:** [Shuffle](#shuffle) · [Bucketing](#bucketing) · [Deep dive](../books/01-engineering-mastery/module-02-apis-and-execution-internals/01-evolution-of-spark-apis.md)
+
+### Bucketing
+
+> A physical layout that pre-partitions a table on disk by a column into a fixed
+> number of buckets. Two tables bucketed the same way on the join key are
+> co-partitioned, letting a join skip the [shuffle](#shuffle).
+
+**See also:** [Shuffle](#shuffle) · [Broadcast join](#broadcast-join) · [Deep dive](../books/01-engineering-mastery/module-02-apis-and-execution-internals/01-evolution-of-spark-apis.md)
 
 ### Catalyst
 
@@ -155,6 +173,15 @@ Each entry uses this shape:
 
 **See also:** [Physical plan](#physical-plan) · [Catalyst](#catalyst) · [Deep dive](../books/01-engineering-mastery/module-02-apis-and-execution-internals/01-evolution-of-spark-apis.md)
 
+### Narrow dependency
+
+> A parent-child relationship in which each parent [partition](#partition) is used
+> by at most one child partition (for example `map`, `filter`). No data moves
+> between [executors](#executor), so narrow transformations pipeline within a
+> single [stage](#stage).
+
+**See also:** [Wide dependency](#wide-dependency) · [Stage](#stage) · [Deep dive](../books/01-engineering-mastery/module-02-apis-and-execution-internals/01-evolution-of-spark-apis.md)
+
 ### Partition
 
 > A chunk of a distributed dataset. Each partition is processed by exactly one
@@ -241,6 +268,15 @@ Each entry uses this shape:
 
 **See also:** [Action](#action) · [Lazy evaluation](#lazy-evaluation) · [Deep dive](../books/01-engineering-mastery/module-01-spark-architecture/05-lazy-evaluation.md)
 
+### Tungsten
+
+> Spark's execution engine for memory and CPU efficiency. It stores rows as
+> compact binary [UnsafeRows](#unsaferow), manages memory off-heap, and uses
+> [whole-stage code generation](#whole-stage-code-generation) to remove per-row
+> interpreter overhead.
+
+**See also:** [UnsafeRow](#unsaferow) · [Whole-stage code generation](#whole-stage-code-generation) · [Deep dive](../books/01-engineering-mastery/module-02-apis-and-execution-internals/01-evolution-of-spark-apis.md)
+
 ### UnsafeRow
 
 > The high-performance implementation of [InternalRow](#internalrow): a compact
@@ -248,6 +284,24 @@ Each entry uses this shape:
 > region of memory to reduce object overhead and improve CPU-cache efficiency.
 
 **See also:** [InternalRow](#internalrow) · [Encoder](#encoder) · [Deep dive](../books/01-engineering-mastery/module-02-apis-and-execution-internals/01-evolution-of-spark-apis.md)
+
+### Whole-stage code generation
+
+> A [Tungsten](#tungsten) technique that fuses a chain of physical operators within
+> a [stage](#stage) into a single generated Java function, eliminating per-operator
+> virtual calls and intermediate rows. Introduced in Spark 2.0; the `*` markers in
+> `explain()` output denote fused operators.
+
+**See also:** [Tungsten](#tungsten) · [Physical plan](#physical-plan) · [Deep dive](../books/01-engineering-mastery/module-02-apis-and-execution-internals/01-evolution-of-spark-apis.md)
+
+### Wide dependency
+
+> A parent-child relationship in which a child [partition](#partition) can depend on
+> many parent partitions (for example `groupByKey`, `join` on non-copartitioned
+> data). Producing the child requires a [shuffle](#shuffle), which forces a
+> [stage](#stage) boundary.
+
+**See also:** [Narrow dependency](#narrow-dependency) · [Shuffle](#shuffle) · [Deep dive](../books/01-engineering-mastery/module-02-apis-and-execution-internals/01-evolution-of-spark-apis.md)
 
 ### Worker node
 

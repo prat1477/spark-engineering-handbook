@@ -80,7 +80,7 @@ _Placeholder — access, encryption, audit, and compliance considerations._
 
 _Placeholder — how to safely undo this change._
 
-> **Production note**
+> **Production Insight**
 > _Placeholder._
 
 ## Incident checklist

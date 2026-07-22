@@ -6,7 +6,7 @@ audience: intermediate
 tags: [module-2, apis, catalyst, execution, internals]
 owner: "@spark-handbook/maintainers"
 created: 2026-07-21
-updated: 2026-07-21
+updated: 2026-07-22
 ---
 
 # Module 2 — Spark APIs and Query Execution Internals
@@ -67,7 +67,7 @@ internals: lineage, dependencies, fault tolerance, and stage creation._
 - Most performance problems are shuffle and skew problems, not "not enough
   executors" problems.
 
-> **Production note**
+> **Production Insight**
 > When a job is slow, start from the physical plan and the Spark UI, not from the
 > cluster size. Skew and unnecessary shuffles cause far more incidents than an
 > undersized cluster.

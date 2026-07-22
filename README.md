@@ -29,6 +29,7 @@ ownership so no chapter is duplicated (see the [books map](docs/books/index.md))
 | [`docs/books/`](docs/books/index.md) | The four books and their tables of contents. |
 | [`docs/90-reference/glossary.md`](docs/90-reference/glossary.md) | Single-source glossary of terms. |
 | [`docs/adr/`](docs/adr/index.md) | Architecture Decision Records (the "why"). |
+| [`STYLE_GUIDE.md`](STYLE_GUIDE.md) | The chapter structure every lesson follows. |
 | [`standards/`](standards/) | The rules that keep the handbook maintainable. |
 | [`templates/`](templates/) | Copy-me starting points for pages, ADRs, etc. |
 | [`assets/`](assets/) | Diagrams, images, screenshots, and downloads. |
@@ -48,6 +49,7 @@ spark-engineering-handbook/
 ├── VERSION.md                 # Current handbook + per-book versions
 ├── BOOK_STATUS.md             # Per-book progress and refactoring history
 ├── ROADMAP.md                 # Forward plan and pending lessons
+├── STYLE_GUIDE.md             # Chapter structure contract for every lesson
 ├── LICENSE                    # CC BY 4.0 (docs) + MIT (snippets)
 ├── mkdocs.yml                 # Site + search config (Material for MkDocs)
 ├── requirements.txt           # Docs tooling (mkdocs-material, mike)

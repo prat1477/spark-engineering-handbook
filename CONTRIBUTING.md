@@ -13,9 +13,10 @@ guide explains the workflow; the detailed rules live in
 
 ## Before you start
 
-1. Read the [authoring standards](standards/authoring-style-guide.md) — the style,
-   tone, terminology, and formatting rules every update must follow — and the
-   [standards index](standards/README.md).
+1. Read the [chapter style guide](STYLE_GUIDE.md) — the structure every chapter
+   follows — and the [authoring standards](standards/authoring-style-guide.md) —
+   the style, tone, terminology, and formatting rules every update must follow —
+   plus the [standards index](standards/README.md).
 2. Skim recent [ADRs](docs/adr/index.md) so you follow existing decisions.
 3. For anything large or structural, open an issue (or an ADR) to discuss first.
 
@@ -44,6 +45,10 @@ Types: `content` (new page), `update`, `fix`, `system` (standards/tooling),
   per line, fenced code with language tags, sentence-case headings.
 - Write to the [authoring standards](standards/authoring-style-guide.md): style,
   tone, terminology, and the correct [semantic note types](standards/authoring-style-guide.md#semantic-note-types).
+- Follow the [chapter style guide](STYLE_GUIDE.md) for structure: the canonical
+  section order, one `Production Insight` and one `Interview Insight` callout per
+  major section, and closing `Revision notes`, `Exercises`, and `Thought
+  experiments`.
 
 ### 3. Link things
 

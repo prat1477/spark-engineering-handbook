@@ -6,7 +6,7 @@ audience: practitioner
 tags: [book, mastery, toc, curriculum]
 owner: "@spark-handbook/maintainers"
 created: 2026-07-09
-updated: 2026-07-21
+updated: 2026-07-22
 ---
 
 # Book 1 — Spark Engineering Mastery

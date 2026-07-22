@@ -94,7 +94,7 @@ Use GitHub-flavored alerts, which also render in Material for MkDocs:
 Allowed types: `NOTE`, `TIP`, `IMPORTANT`, `WARNING`, `CAUTION`.
 
 The handbook also defines three **semantic note types** — `Performance note`,
-`Interview tip`, and `Production note` — with a portable blockquote form. Use
+`Interview Insight`, and `Production Insight` — with a portable blockquote form. Use
 them per the [authoring standards](authoring-style-guide.md#semantic-note-types).
 
 ## Tables

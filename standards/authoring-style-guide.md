@@ -25,7 +25,7 @@ which are summarized and linked at the end.
 - [Code formatting](#code-formatting)
 - [Table formatting](#table-formatting)
 - [Callout formatting](#callout-formatting)
-- [Semantic note types](#semantic-note-types) (Performance, Interview tip, Production)
+- [Semantic note types](#semantic-note-types) (Performance note, Interview Insight, Production Insight)
 - [Source code reference formatting](#source-code-reference-formatting)
 - [Standards summarized elsewhere](#standards-summarized-elsewhere) (diagrams, cross-references, chapter numbering, versioning, changelog, glossary)
 - [Authoring checklist](#authoring-checklist)
@@ -221,34 +221,34 @@ the [Cheat Sheet](../docs/books/04-interview-cheat-sheet/index.md).
 > `spark.sql.autoBroadcastJoinThreshold` (default 10 MiB, Spark 3.x).
 ```
 
-### Interview tip
+### Interview Insight
 
 For what interviewers probe and how to frame an answer. Most common in the
 [Revision Guide](../docs/books/02-interview-revision-guide/index.md) and
 [Cheat Sheet](../docs/books/04-interview-cheat-sheet/index.md).
 
 ```markdown
-> **Interview tip**
+> **Interview Insight**
 > Expect a follow-up on *why* wide transformations force a shuffle. Tie your
 > answer back to stage boundaries.
 ```
 
-### Production note
+### Production Insight
 
 For operational caveats, safety, and reliability. Most common in the
 [Production Playbook](../docs/books/03-production-playbook/index.md) and
 [Engineering Mastery](../docs/books/01-engineering-mastery/index.md) Part VIII.
 
 ```markdown
-> **Production note**
+> **Production Insight**
 > Changing `spark.sql.shuffle.partitions` after a streaming checkpoint exists can
 > break state recovery. Plan a controlled restart.
 ```
 
 Rules for all three:
 
-- Use the **exact label text** (`Performance note`, `Interview tip`,
-  `Production note`) so they are searchable and styleable.
+- Use the **exact label text** (`Performance note`, `Interview Insight`,
+  `Production Insight`) so they are searchable and styleable.
 - Keep to 1–4 lines and a single point; link to the canonical chapter for depth.
 - Place next to the content they qualify, not in clusters.
 - Do not overuse — if a page is mostly notes, it needs restructuring.

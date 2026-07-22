@@ -84,7 +84,7 @@ _Placeholder — how this breaks, the symptoms, and how to recover._
 - _Placeholder — do this._
 - _Placeholder — avoid this._
 
-> **Production note**
+> **Production Insight**
 > _Placeholder._
 
 ## Staff engineer notes

@@ -11,6 +11,7 @@ is the detailed reference behind that workflow.
 
 | Standard | What it governs |
 | --- | --- |
+| [../STYLE_GUIDE.md](../STYLE_GUIDE.md) | **Chapter structure contract.** Canonical section order, heading hierarchy, required `Production Insight` + `Interview Insight` callouts, closing sections, and a copy-paste skeleton. |
 | [authoring-style-guide.md](authoring-style-guide.md) | **Start here to write.** Style, tone, terminology, formatting, and the handbook's semantic note types. |
 | [naming-conventions.md](naming-conventions.md) | Folder/file/anchor/asset naming and section numbering. |
 | [markdown-standards.md](markdown-standards.md) | Front matter, headings, callouts, code blocks, page anatomy. |

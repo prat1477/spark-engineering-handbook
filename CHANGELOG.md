@@ -11,15 +11,27 @@ for documentation. See [changelog strategy](standards/changelog-strategy.md) and
 
 ### Added
 
+- **Chapter style guide.** Added [`STYLE_GUIDE.md`](STYLE_GUIDE.md), the canonical
+  chapter-structure contract: fixed section order and heading hierarchy, one
+  `Production Insight` and one `Interview Insight` callout per major section,
+  mandatory `Revision notes` / `Exercises` / `Thought experiments` closing
+  sections, Mermaid-first diagrams, a copy-paste skeleton, and a reusable
+  generation prompt. Wired into the [README](README.md),
+  [CONTRIBUTING](CONTRIBUTING.md), and the [standards index](standards/README.md).
 - **Module 2 — Spark APIs and Query Execution Internals** started in
   [Book 1](docs/books/01-engineering-mastery/module-02-apis-and-execution-internals/index.md):
-  Lesson 1, [Evolution of Spark APIs](docs/books/01-engineering-mastery/module-02-apis-and-execution-internals/01-evolution-of-spark-apis.md)
-  (RDD → DataFrame → Dataset, the Catalyst/QueryExecution pipeline, physical
-  plans, `InternalRow`/`UnsafeRow`, the PySpark execution path, and shuffle/skew).
-- Expanded the [glossary](docs/90-reference/glossary.md) with 12 terms introduced
-  by Module 2: Adaptive Query Execution (AQE), Data skew, Dataset, Encoder,
-  InternalRow, Lineage, Logical plan, Physical plan, Query execution, RDD,
-  Shuffle, and UnsafeRow.
+  Lesson 1, [Evolution of Spark APIs](docs/books/01-engineering-mastery/module-02-apis-and-execution-internals/01-evolution-of-spark-apis.md),
+  authored as a long-form, first-principles chapter for senior/staff engineers —
+  RDD → DataFrame → Dataset, the full Catalyst/QueryExecution pipeline, physical
+  planning and `SparkPlan.doExecute()`, `InternalRow`/`UnsafeRow` and whole-stage
+  codegen, encoders, shuffle/skew/AQE, a production section (lakehouse, Delta,
+  Iceberg, Databricks, EMR), leveled interview questions, and source-code
+  references pinned to Spark 3.5.1.
+- Expanded the [glossary](docs/90-reference/glossary.md) with 18 terms introduced
+  by Module 2: Adaptive Query Execution (AQE), Broadcast join, Bucketing, Data
+  skew, Dataset, Encoder, InternalRow, Lineage, Logical plan, Narrow dependency,
+  Physical plan, Query execution, RDD, Shuffle, Tungsten, UnsafeRow, Whole-stage
+  code generation, and Wide dependency.
 - **Full-text search (RAG roadmap R1).** Pinned docs tooling in
   [`requirements.txt`](requirements.txt) and completed the
   [`mkdocs.yml`](mkdocs.yml) navigation so `make serve` / a strict build produce
@@ -54,8 +66,8 @@ for documentation. See [changelog strategy](standards/changelog-strategy.md) and
   and structure and the Phase 3 semantic note types.
 - [Authoring standards](standards/authoring-style-guide.md): the editorial rulebook
   for every update — writing style, tone, terminology, code/table/callout
-  formatting, the three semantic note types (Performance note, Interview tip,
-  Production note), source-code reference formatting, and an authoring checklist.
+  formatting, the three semantic note types (Performance note, Interview Insight,
+  Production Insight), source-code reference formatting, and an authoring checklist.
 - Four-book architecture under [`docs/books/`](docs/books/index.md) with
   complete, placeholder-only tables of contents:
   [Engineering Mastery](docs/books/01-engineering-mastery/index.md),
@@ -69,6 +81,13 @@ for documentation. See [changelog strategy](standards/changelog-strategy.md) and
 
 ### Changed
 
+- Standardized the two required per-section callout labels to `Production Insight`
+  and `Interview Insight` (previously `Production note` / `Interview tip`) across
+  the [authoring standards](standards/authoring-style-guide.md),
+  [Markdown standards](standards/markdown-standards.md), the chapter
+  [templates](templates/README.md), and Module 2, so all content matches
+  [`STYLE_GUIDE.md`](STYLE_GUIDE.md). `Performance note` is unchanged. Also renamed
+  Module 2's closing sections to `Revision notes` and `Exercises`.
 - Reworked [`docs/index.md`](docs/index.md), [`README.md`](README.md),
   [naming conventions](standards/naming-conventions.md), and `mkdocs.yml` to
   present the four books.

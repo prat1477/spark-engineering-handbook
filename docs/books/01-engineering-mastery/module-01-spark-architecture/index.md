@@ -72,7 +72,7 @@ Each lesson maps to its canonical chapter in the
 - One action creates one job; job → stage → task; one task → one partition.
 - Lazy evaluation delays execution until an action.
 
-> **Production note**
+> **Production Insight**
 > Large organizations usually run Spark through orchestrated jobs and internal
 > platforms rather than interactive notebooks.
 

@@ -66,7 +66,7 @@ _Placeholder — question._
 
 - _Placeholder — the wrong answer people give, and the correction._
 
-> **Interview tip**
+> **Interview Insight**
 > _Placeholder._
 
 ## Rapid-fire
