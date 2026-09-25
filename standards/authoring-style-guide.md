@@ -75,15 +75,14 @@ which are summarized and linked at the end.
 
 ## Voice per book
 
-The four books share this style but differ in register. Match the book you are
+The three books share this style but differ in register. Match the book you are
 writing for (see the [books map](../docs/books/index.md)).
 
 | Book | Register | Typical length | Emphasis |
 | --- | --- | --- | --- |
 | [Engineering Mastery](../docs/books/01-engineering-mastery/index.md) | Explanatory, thorough | Full prose + examples | The "why" and the "how" |
-| [Interview Revision Guide](../docs/books/02-interview-revision-guide/index.md) | Crisp, Q&A-oriented | Key points + model answers | Recall and framing |
+| [Interview Companion](../docs/books/02-interview-companion/index.md) | Crisp, compressed, derived | Bullets, tables, one-liners | Recall, framing, and speed |
 | [Production Playbook](../docs/books/03-production-playbook/index.md) | Directive, procedural | Steps, runbooks, checklists | Safe, repeatable action |
-| [Interview Cheat Sheet](../docs/books/04-interview-cheat-sheet/index.md) | Terse, reference | Tables and one-liners | Speed of lookup |
 
 ## Terminology
 
@@ -116,8 +115,8 @@ a sentence or when part of a UI label.
 ### Acronyms
 
 - Expand on **first use per page**: "Adaptive Query Execution (AQE)," then "AQE."
-- Exception: the [Cheat Sheet](../docs/books/04-interview-cheat-sheet/index.md)
-  may use well-known acronyms unexpanded.
+- Exception: the [Interview Companion](../docs/books/02-interview-companion/index.md)
+  may use well-known acronyms unexpanded in its terse recall sections.
 
 ### Configuration keys and identifiers
 
@@ -213,7 +212,7 @@ Use this exact form, labels included:
 
 For tuning, cost, and efficiency guidance. Most common in
 [Engineering Mastery](../docs/books/01-engineering-mastery/index.md) (Part VI) and
-the [Cheat Sheet](../docs/books/04-interview-cheat-sheet/index.md).
+the [Interview Companion](../docs/books/02-interview-companion/index.md).
 
 ```markdown
 > **Performance note**
@@ -224,8 +223,7 @@ the [Cheat Sheet](../docs/books/04-interview-cheat-sheet/index.md).
 ### Interview Insight
 
 For what interviewers probe and how to frame an answer. Most common in the
-[Revision Guide](../docs/books/02-interview-revision-guide/index.md) and
-[Cheat Sheet](../docs/books/04-interview-cheat-sheet/index.md).
+[Interview Companion](../docs/books/02-interview-companion/index.md).
 
 ```markdown
 > **Interview Insight**

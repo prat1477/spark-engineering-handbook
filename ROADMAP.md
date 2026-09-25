@@ -12,7 +12,7 @@ The detailed forward plan for the handbook. Progress is tracked in
 
 A trustworthy, versioned Spark handbook that is **instantly searchable and can be
 queried in natural language** — an "ask anything, get an accurate, cited answer"
-knowledge base, delivered as four books plus a retrieval layer on top of them.
+knowledge base, delivered as three books plus a retrieval layer on top of them.
 
 ## Guiding principles
 
@@ -30,7 +30,7 @@ Four workstreams run in parallel. Horizons below pull specific items from each.
 
 | ID | Workstream | Goal |
 | --- | --- | --- |
-| A | Content integration | Fill the four books with lessons/chapters. |
+| A | Content integration | Fill the three books with lessons/chapters. |
 | B | Retrieval & RAG enablement | Make everything instantly findable and answerable. |
 | C | Tooling & automation | Keep quality and the link graph healthy automatically. |
 | D | Publishing & distribution | Ship a versioned, searchable site. |
@@ -54,7 +54,7 @@ Four workstreams run in parallel. Horizons below pull specific items from each.
 
 ### Later (toward 1.0.0)
 
-- **A:** Substantially complete all four books.
+- **A:** Substantially complete all three books.
 - **B (R4):** Ship a grounded, cited natural-language Q&A interface with an
   evaluation harness.
 - **C:** Automated freshness checks (stale `updated` dates, orphan pages).
@@ -93,7 +93,7 @@ The core of "read it instantly, ask anything." Delivered in four phases.
 - Enabled and built MkDocs Material search; pinned tooling in `requirements.txt`
   and completed the `mkdocs.yml` nav so every page is indexed.
 - Acceptance met: `make serve` returns relevant pages for keyword queries
-  (verified: 240 indexed sections across the four books + glossary).
+  (verified: indexed sections across the three books + glossary).
 
 ### Phase R2 — Metadata enrichment
 
@@ -154,10 +154,9 @@ contents; prioritized selections are pulled into **Now**.
 
 | Book | Pending | Table of contents |
 | --- | --- | --- |
-| 1 — Engineering Mastery | Remaining chapters (Module 1 integrated) | [TOC](docs/books/01-engineering-mastery/index.md) |
-| 2 — Interview Revision Guide | 19 chapters | [TOC](docs/books/02-interview-revision-guide/index.md) |
+| 1 — Engineering Mastery | Remaining chapters (Modules 1–2 integrated) | [TOC](docs/books/01-engineering-mastery/index.md) |
+| 2 — Interview Companion | One companion per future Mastery chapter (derived) | [TOC](docs/books/02-interview-companion/index.md) |
 | 3 — Production Playbook | 25 chapters | [TOC](docs/books/03-production-playbook/index.md) |
-| 4 — Interview Cheat Sheet | 14 sections | [TOC](docs/books/04-interview-cheat-sheet/index.md) |
 
 ## Milestones
 
@@ -165,7 +164,7 @@ contents; prioritized selections are pulled into **Now**.
 | --- | --- | --- |
 | Search + CI live | 0.3.0 | Keyword search works; CI lints and checks links on every PR; 2–3 more modules integrated. |
 | Retrieval metadata + index prototype | 0.6.0 | Front matter carries `id`/`keywords`; embedding index answers sample questions; site published with `mike`. |
-| Full handbook + grounded Q&A | 1.0.0 | All four books substantially complete; cited natural-language Q&A passes the golden-question evaluation. |
+| Full handbook + grounded Q&A | 1.0.0 | All three books substantially complete; cited natural-language Q&A passes the golden-question evaluation. |
 
 ## Risks and mitigations
 

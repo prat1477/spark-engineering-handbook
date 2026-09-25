@@ -2164,10 +2164,9 @@ accepting that you forfeit Catalyst optimization.
 
 ## 16. Revision notes
 
-A condensed recall aid. For interview framing and model answers, see
-[Book 2 — Interview Revision Guide](../../../books/02-interview-revision-guide/index.md);
-for one-line lookups, see
-[Book 4 — Interview Cheat Sheet](../../../books/04-interview-cheat-sheet/index.md).
+A condensed recall aid. For a compressed, interview-focused version of this whole
+chapter, see its
+[Interview Companion](../../02-interview-companion/module-02-apis-and-execution-internals/01-evolution-of-spark-apis.md).
 
 ### The pipeline (memorize this)
 

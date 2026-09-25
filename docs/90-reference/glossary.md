@@ -6,7 +6,7 @@ audience: all
 tags: [glossary, reference]
 owner: "@spark-handbook/maintainers"
 created: 2026-07-09
-updated: 2026-07-22
+updated: 2026-09-25
 ---
 
 # Glossary
@@ -55,6 +55,33 @@ Each entry uses this shape:
 
 **See also:** [Catalyst](#catalyst) · [Shuffle](#shuffle) · [Data skew](#data-skew) · [Deep dive](../books/01-engineering-mastery/module-02-apis-and-execution-internals/01-evolution-of-spark-apis.md)
 
+### Analyzer
+
+> The [Catalyst](#catalyst) phase that turns an *unresolved*
+> [logical plan](#logical-plan) into a resolved one: it looks up tables in the
+> catalog, binds column names to typed attribute ids, resolves functions, and
+> inserts casts. `AnalysisException` originates here, before any cluster work.
+
+**See also:** [Catalyst](#catalyst) · [Logical plan](#logical-plan) · [Deep dive](../books/01-engineering-mastery/module-02-apis-and-execution-internals/03-spark-sql-execution-and-catalyst.md)
+
+### AQEShuffleRead
+
+> The [AQE](#adaptive-query-execution-aqe) physical operator that reads already
+> written [shuffle](#shuffle) output using runtime partition specifications —
+> coalesced small partitions or split skewed ones. It changes how shuffle files
+> are *consumed*, not a guarantee that Spark rewrote those files.
+
+**See also:** [Adaptive Query Execution (AQE)](#adaptive-query-execution-aqe) · [Exchange](#exchange) · [Deep dive](../books/01-engineering-mastery/module-02-apis-and-execution-internals/06-explain-and-physical-plan-reading.md)
+
+### BlockManager
+
+> The per-[executor](#executor) service that stores cached [RDD](#rdd) blocks and
+> [shuffle](#shuffle) output and reports their locations to the driver's
+> BlockManagerMaster. That location metadata is what lets the scheduler place
+> tasks with [data locality](#data-locality).
+
+**See also:** [Data locality](#data-locality) · [Storage level](#storage-level) · [Deep dive](../books/01-engineering-mastery/module-02-apis-and-execution-internals/02-rdd-execution-engine-internals.md)
+
 ### Broadcast join
 
 > A join strategy in which the small side is copied in full to every
@@ -64,6 +91,14 @@ Each entry uses this shape:
 > `broadcast()` hint.
 
 **See also:** [Shuffle](#shuffle) · [Bucketing](#bucketing) · [Deep dive](../books/01-engineering-mastery/module-02-apis-and-execution-internals/01-evolution-of-spark-apis.md)
+
+### Broadcast nested loop join
+
+> The fallback join strategy for conditions that are not equi-joins (or for tiny
+> inputs): Spark broadcasts one side and compares every pair of rows — an O(n·m)
+> operation. Acceptable for very small inputs, catastrophic on large ones.
+
+**See also:** [Broadcast join](#broadcast-join) · [Sort merge join](#sort-merge-join) · [Deep dive](../books/01-engineering-mastery/module-02-apis-and-execution-internals/04-spark-joins-and-shuffle-deep-dive.md)
 
 ### Bucketing
 
@@ -81,6 +116,32 @@ Each entry uses this shape:
 
 **See also:** [DAG scheduler](#dag-scheduler) · [DataFrame](#dataframe) · [Deep dive](../books/01-engineering-mastery/module-01-spark-architecture/10-end-to-end-execution.md)
 
+### Checkpointing
+
+> Saving an [RDD](#rdd)/DataFrame to storage and cutting its [lineage](#lineage).
+> Reliable `checkpoint` writes to durable storage (HDFS/S3) and survives executor
+> loss; `localCheckpoint` writes to executor-local disk (faster, but forfeits
+> fault tolerance if that executor is lost).
+
+**See also:** [Lineage](#lineage) · [Storage level](#storage-level) · [Deep dive](../books/01-engineering-mastery/module-02-apis-and-execution-internals/02-rdd-execution-engine-internals.md)
+
+### Column pruning
+
+> A [Catalyst](#catalyst) optimization (also called projection pruning) that reads
+> only the columns a query actually needs. With columnar formats it cuts I/O
+> directly and shrinks the bytes that later have to be [shuffled](#shuffle).
+
+**See also:** [Predicate pushdown](#predicate-pushdown) · [Catalyst](#catalyst) · [Deep dive](../books/01-engineering-mastery/module-02-apis-and-execution-internals/03-spark-sql-execution-and-catalyst.md)
+
+### compute()
+
+> The method every [RDD](#rdd) implements to produce an iterator over one
+> [partition](#partition). Source RDDs read from storage; transformation RDDs wrap
+> their parent's iterator, so calling it builds a recursive, pipelined iterator
+> chain back to the source.
+
+**See also:** [RDD](#rdd) · [Partition](#partition) · [Deep dive](../books/01-engineering-mastery/module-02-apis-and-execution-internals/02-rdd-execution-engine-internals.md)
+
 ### DAG scheduler
 
 > The component that receives the execution lineage, detects shuffle boundaries,
@@ -88,6 +149,15 @@ Each entry uses this shape:
 > happens before this step.
 
 **See also:** [Task scheduler](#task-scheduler) · [Stage](#stage) · [Deep dive](../books/01-engineering-mastery/module-01-spark-architecture/08-dag-scheduler.md)
+
+### Data locality
+
+> The scheduler's preference to run a [task](#task) where its input already
+> resides. Levels run PROCESS_LOCAL → NODE_LOCAL → RACK_LOCAL → ANY, with
+> `spark.locality.wait` (default 3s) before each fallback. Caching raises locality
+> to PROCESS_LOCAL for reuse.
+
+**See also:** [Task scheduler](#task-scheduler) · [BlockManager](#blockmanager) · [Deep dive](../books/01-engineering-mastery/module-02-apis-and-execution-internals/02-rdd-execution-engine-internals.md)
 
 ### Data skew
 
@@ -120,6 +190,14 @@ Each entry uses this shape:
 
 **See also:** [Executor](#executor) · [Worker node](#worker-node) · [Deep dive](../books/01-engineering-mastery/module-01-spark-architecture/03-driver-executors-and-worker-nodes.md)
 
+### Dynamic allocation
+
+> Spark's ability to adjust an application's executor count from scheduler
+> backlog and executor idleness, within configured minimum and maximum bounds.
+> The cluster manager must still approve and supply every requested executor.
+
+**See also:** [Executor](#executor) · [YARN](#yarn) · [Deep dive](../books/01-engineering-mastery/module-02-apis-and-execution-internals/05-partitions-memory-dynamic-allocation-and-production-debugging.md)
+
 ### Encoder
 
 > The mechanism a [Dataset](#dataset) uses to convert between JVM objects and
@@ -128,6 +206,23 @@ Each entry uses this shape:
 
 **See also:** [Dataset](#dataset) · [UnsafeRow](#unsaferow) · [Deep dive](../books/01-engineering-mastery/module-02-apis-and-execution-internals/01-evolution-of-spark-apis.md)
 
+### Exchange
+
+> The physical-plan operator that moves data between [stages](#stage) — a
+> [shuffle](#shuffle) (`ShuffleExchangeExec`) or a broadcast
+> (`BroadcastExchangeExec`). Each shuffle `Exchange` marks a stage boundary;
+> counting them in a plan counts the shuffles.
+
+**See also:** [Shuffle](#shuffle) · [Physical plan](#physical-plan) · [Deep dive](../books/01-engineering-mastery/module-02-apis-and-execution-internals/04-spark-joins-and-shuffle-deep-dive.md)
+
+### Execution memory
+
+> The part of Spark's managed [unified memory](#unified-memory-model) used by
+> active computation such as aggregations, joins, sorts, and shuffle buffers.
+> When buffered state cannot fit, operators may [spill](#spill) to disk.
+
+**See also:** [Storage memory](#storage-memory) · [Spill](#spill) · [Deep dive](../books/01-engineering-mastery/module-02-apis-and-execution-internals/05-partitions-memory-dynamic-allocation-and-production-debugging.md)
+
 ### Executor
 
 > A process that runs [tasks](#task), processes [partitions](#partition), caches
@@ -135,6 +230,25 @@ Each entry uses this shape:
 > processes exactly one partition.
 
 **See also:** [Driver](#driver) · [Worker node](#worker-node) · [Deep dive](../books/01-engineering-mastery/module-01-spark-architecture/03-driver-executors-and-worker-nodes.md)
+
+### External shuffle service
+
+> A long-lived per-node daemon (on YARN/EMR) that serves [shuffle](#shuffle) files
+> on behalf of [executors](#executor), so shuffle output survives executor removal.
+> This is what lets dynamic allocation reclaim idle executors and lets a job
+> tolerate executor loss without recomputing the whole map [stage](#stage).
+
+**See also:** [Shuffle](#shuffle) · [Data locality](#data-locality) · [Deep dive](../books/01-engineering-mastery/module-02-apis-and-execution-internals/04-spark-joins-and-shuffle-deep-dive.md)
+
+### FileScan
+
+> The physical-plan operator that reads a file data source (`FileScan parquet`,
+> `FileScan orc`, …). Iceberg typically appears as `BatchScan` with the same
+> reading method. `ReadSchema` shows requested columns;
+> `PushedFilters` shows [predicate pushdown](#predicate-pushdown) *intent*, not
+> proof of Parquet row-group pruning.
+
+**See also:** [Predicate pushdown](#predicate-pushdown) · [Column pruning](#column-pruning) · [Deep dive](../books/01-engineering-mastery/module-02-apis-and-execution-internals/06-explain-and-physical-plan-reading.md)
 
 ### InternalRow
 
@@ -167,9 +281,9 @@ Each entry uses this shape:
 
 ### Logical plan
 
-> A high-level, unoptimized description of _what_ a query computes, built from
+> A high-level, unoptimized description of *what* a query computes, built from
 > [transformations](#transformation). [Catalyst](#catalyst) optimizes it into a
-> [physical plan](#physical-plan) that describes _how_ to run it.
+> [physical plan](#physical-plan) that describes *how* to run it.
 
 **See also:** [Physical plan](#physical-plan) · [Catalyst](#catalyst) · [Deep dive](../books/01-engineering-mastery/module-02-apis-and-execution-internals/01-evolution-of-spark-apis.md)
 
@@ -190,6 +304,14 @@ Each entry uses this shape:
 
 **See also:** [Task](#task) · [Executor](#executor) · [Deep dive](../books/01-engineering-mastery/module-01-spark-architecture/12-partitions.md)
 
+### Partitioner
+
+> The rule that maps a key to a [partition](#partition) index for key-based
+> [RDDs](#rdd) (for example `HashPartitioner`, `RangePartitioner`). It determines
+> how a [shuffle](#shuffle) redistributes rows.
+
+**See also:** [Partition](#partition) · [Shuffle](#shuffle) · [Deep dive](../books/01-engineering-mastery/module-02-apis-and-execution-internals/02-rdd-execution-engine-internals.md)
+
 ### Physical plan
 
 > The executable description of a query that [Catalyst](#catalyst) produces from
@@ -197,6 +319,23 @@ Each entry uses this shape:
 > `SparkPlan.doExecute()`) is what creates the [RDD](#rdd) of rows.
 
 **See also:** [Logical plan](#logical-plan) · [Query execution](#query-execution) · [Deep dive](../books/01-engineering-mastery/module-02-apis-and-execution-internals/01-evolution-of-spark-apis.md)
+
+### Predicate pushdown
+
+> A [Catalyst](#catalyst) optimization that moves filters as close to the data
+> source as possible so rows are eliminated before they are read or
+> [shuffled](#shuffle). Visible as `PushedFilters` in a scan node; formats such as
+> Parquet and Iceberg can use it to skip whole files via statistics.
+
+**See also:** [Column pruning](#column-pruning) · [Catalyst](#catalyst) · [Deep dive](../books/01-engineering-mastery/module-02-apis-and-execution-internals/03-spark-sql-execution-and-catalyst.md)
+
+### Preferred locations
+
+> The hosts or executors where a [partition](#partition)'s input already lives,
+> returned by an [RDD](#rdd) so the [task scheduler](#task-scheduler) can place the
+> task with [data locality](#data-locality).
+
+**See also:** [Data locality](#data-locality) · [BlockManager](#blockmanager) · [Deep dive](../books/01-engineering-mastery/module-02-apis-and-execution-internals/02-rdd-execution-engine-internals.md)
 
 ### Query execution
 
@@ -215,6 +354,23 @@ Each entry uses this shape:
 
 **See also:** [Lineage](#lineage) · [DataFrame](#dataframe) · [Deep dive](../books/01-engineering-mastery/module-02-apis-and-execution-internals/01-evolution-of-spark-apis.md)
 
+### ResultStage
+
+> The final [stage](#stage) of a [job](#job), which computes the [action](#action)'s
+> result — returning it to the driver or writing it out. Contrast with a
+> [ShuffleMapStage](#shufflemapstage).
+
+**See also:** [Stage](#stage) · [ShuffleMapStage](#shufflemapstage) · [Deep dive](../books/01-engineering-mastery/module-02-apis-and-execution-internals/02-rdd-execution-engine-internals.md)
+
+### Salting
+
+> A skew-mitigation technique that appends a random suffix to a hot join or
+> aggregation key to spread its rows across multiple [partitions](#partition),
+> replicating the matching rows on the other side. A manual alternative to
+> [AQE](#adaptive-query-execution-aqe) skew handling, at the cost of extra data.
+
+**See also:** [Data skew](#data-skew) · [Adaptive Query Execution (AQE)](#adaptive-query-execution-aqe) · [Deep dive](../books/01-engineering-mastery/module-02-apis-and-execution-internals/04-spark-joins-and-shuffle-deep-dive.md)
+
 ### Shuffle
 
 > The redistribution of data across the cluster so that rows with matching keys
@@ -223,6 +379,40 @@ Each entry uses this shape:
 > because it writes to disk and moves data over the network.
 
 **See also:** [Data skew](#data-skew) · [Stage](#stage) · [Deep dive](../books/01-engineering-mastery/module-02-apis-and-execution-internals/01-evolution-of-spark-apis.md)
+
+### Shuffled hash join
+
+> A join strategy that shuffles both sides by the key and builds an in-memory hash
+> table on the smaller ("build") side of each [partition](#partition), probing it
+> with the other side. Avoids the sort of a [sort merge join](#sort-merge-join) but
+> can run out of memory if a partition's build side does not fit.
+
+**See also:** [Sort merge join](#sort-merge-join) · [Broadcast join](#broadcast-join) · [Deep dive](../books/01-engineering-mastery/module-02-apis-and-execution-internals/04-spark-joins-and-shuffle-deep-dive.md)
+
+### ShuffleMapStage
+
+> A [stage](#stage) whose output is [shuffle](#shuffle) data for a downstream
+> stage. The [DAG scheduler](#dag-scheduler) creates one for each shuffle; the
+> final stage of a job is a [ResultStage](#resultstage).
+
+**See also:** [Stage](#stage) · [ResultStage](#resultstage) · [Deep dive](../books/01-engineering-mastery/module-02-apis-and-execution-internals/02-rdd-execution-engine-internals.md)
+
+### Sort merge join
+
+> The default strategy for large equi-joins: hash-partition (shuffle) both sides by
+> the join key, sort each [partition](#partition), then merge the two sorted streams
+> in a single pass. Scales to huge tables because it streams and spills to disk
+> instead of needing a side in memory.
+
+**See also:** [Shuffle](#shuffle) · [Broadcast join](#broadcast-join) · [Deep dive](../books/01-engineering-mastery/module-02-apis-and-execution-internals/04-spark-joins-and-shuffle-deep-dive.md)
+
+### SortAggregate
+
+> A physical aggregation operator that groups by sorting rather than by maintaining
+> a hash map (`HashAggregate`). Same query can be planned either way; sort-based
+> aggregation stresses sort buffers and [spill](#spill) instead of hash-map memory.
+
+**See also:** [Physical plan](#physical-plan) · [Spill](#spill) · [Deep dive](../books/01-engineering-mastery/module-02-apis-and-execution-internals/06-explain-and-physical-plan-reading.md)
 
 ### SparkContext
 
@@ -239,12 +429,37 @@ Each entry uses this shape:
 
 **See also:** [SparkContext](#sparkcontext) · [DataFrame](#dataframe) · [Deep dive](../books/01-engineering-mastery/module-01-spark-architecture/04-sparksession-vs-sparkcontext.md)
 
+### Spill
+
+> Temporary data a [task](#task) writes to local disk when an in-memory buffer (a
+> sort or aggregation) exceeds its memory budget, later merged back. Shown in the
+> Spark UI's spill (memory/disk) columns; it is a symptom of oversized partitions
+> or [skew](#data-skew), not a separate feature.
+
+**See also:** [Shuffle](#shuffle) · [Data skew](#data-skew) · [Deep dive](../books/01-engineering-mastery/module-02-apis-and-execution-internals/04-spark-joins-and-shuffle-deep-dive.md)
+
 ### Stage
 
 > A set of [tasks](#task) that can run without a shuffle in between. The
 > [DAG scheduler](#dag-scheduler) creates stages at shuffle boundaries.
 
 **See also:** [Job](#job) · [Task](#task) · [Deep dive](../books/01-engineering-mastery/module-01-spark-architecture/07-jobs-stages-and-tasks.md)
+
+### Storage memory
+
+> The part of Spark's managed [unified memory](#unified-memory-model) used for
+> cached and persisted blocks. Execution can evict recomputable storage blocks
+> according to Spark's unified-memory rules.
+
+**See also:** [Execution memory](#execution-memory) · [Storage level](#storage-level) · [Deep dive](../books/01-engineering-mastery/module-02-apis-and-execution-internals/05-partitions-memory-dynamic-allocation-and-production-debugging.md)
+
+### Storage level
+
+> The policy describing whether and how an [RDD](#rdd) is cached — memory, disk,
+> off-heap, serialization, and replication (for example `MEMORY_AND_DISK`). It is
+> `NONE` unless `persist`/`cache` is called.
+
+**See also:** [RDD](#rdd) · [Checkpointing](#checkpointing) · [Deep dive](../books/01-engineering-mastery/module-02-apis-and-execution-internals/02-rdd-execution-engine-internals.md)
 
 ### Task
 
@@ -277,6 +492,14 @@ Each entry uses this shape:
 
 **See also:** [UnsafeRow](#unsaferow) · [Whole-stage code generation](#whole-stage-code-generation) · [Deep dive](../books/01-engineering-mastery/module-02-apis-and-execution-internals/01-evolution-of-spark-apis.md)
 
+### Unified memory model
+
+> Spark's managed-memory design in which [execution memory](#execution-memory)
+> and [storage memory](#storage-memory) share a region of the executor JVM heap.
+> Execution can borrow space and evict recomputable storage blocks when needed.
+
+**See also:** [Execution memory](#execution-memory) · [Storage memory](#storage-memory) · [Deep dive](../books/01-engineering-mastery/module-02-apis-and-execution-internals/05-partitions-memory-dynamic-allocation-and-production-debugging.md)
+
 ### UnsafeRow
 
 > The high-performance implementation of [InternalRow](#internalrow): a compact
@@ -308,3 +531,11 @@ Each entry uses this shape:
 > A machine in the cluster that hosts one or more [executors](#executor).
 
 **See also:** [Executor](#executor) · [Driver](#driver) · [Deep dive](../books/01-engineering-mastery/module-01-spark-architecture/03-driver-executors-and-worker-nodes.md)
+
+### YARN
+
+> A cluster resource manager that arbitrates CPU and memory and launches Spark
+> application and executor containers. Spark requests executors; YARN decides
+> whether queue policy and physical resources allow those containers.
+
+**See also:** [Dynamic allocation](#dynamic-allocation) · [Executor](#executor) · [Deep dive](../books/01-engineering-mastery/module-02-apis-and-execution-internals/05-partitions-memory-dynamic-allocation-and-production-debugging.md)

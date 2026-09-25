@@ -12,6 +12,11 @@ tags: [adr, structure, books]
 
 Accepted — 2026-07-09 (refines [ADR-0001](0001-use-numbered-sections-and-madr.md))
 
+> **Amended by [ADR-0004](0004-consolidate-interview-companion.md) (2026-07-22):**
+> the two interview books (2 — Revision Guide and 4 — Cheat Sheet) are consolidated
+> into a single derived **Interview Companion** (Book 2). The handbook now has
+> **three books**. The single-ownership principle below still holds.
+
 ## Context
 
 Phase 1 created generic numbered sections (`00-foundations` … `50-patterns`) as a

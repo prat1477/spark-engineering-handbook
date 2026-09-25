@@ -38,5 +38,6 @@ Write one when a decision:
 | ADR | Title | Status | Date |
 | --- | --- | --- | --- |
 | [0001](0001-use-numbered-sections-and-madr.md) | Use numbered sections and MADR-style ADRs | accepted | 2026-07-09 |
-| [0002](0002-four-book-architecture.md) | Organize the handbook as four books with single-ownership | accepted | 2026-07-09 |
+| [0002](0002-four-book-architecture.md) | Organize the handbook as four books with single-ownership | accepted (amended by 0004) | 2026-07-09 |
 | [0003](0003-module-lesson-content-model.md) | Author content as modules of lessons within books | accepted | 2026-07-17 |
+| [0004](0004-consolidate-interview-companion.md) | Consolidate the two interview books into a single derived Interview Companion | accepted | 2026-07-22 |

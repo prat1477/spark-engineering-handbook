@@ -4,29 +4,27 @@ A long-term, versioned **handbook for engineering with Apache Spark** — design
 to grow, be refactored, and stay trustworthy over many months of incremental
 contributions.
 
-> **Phase 2 status.** The documentation **system** (Phase 1) and the full
-> **architecture** — four books with complete tables of contents (Phase 2) — are
-> in place. The tables of contents are placeholders; Spark educational content is
-> written in later phases.
+> **Status.** The documentation **system** and the **architecture** — three books
+> with complete tables of contents — are in place, and content authoring is under
+> way (Book 1 Modules 1–2; Book 2 derived companions).
 
-## The four books
+## The three books
 
-The handbook is delivered as four complementary books with single, non-overlapping
+The handbook is delivered as three complementary books with single, non-overlapping
 ownership so no chapter is duplicated (see the [books map](docs/books/index.md)):
 
 | # | Book | Purpose |
 | --- | --- | --- |
-| 1 | [Engineering Mastery](docs/books/01-engineering-mastery/index.md) | Learn Spark deeply, end to end. |
-| 2 | [Interview Revision Guide](docs/books/02-interview-revision-guide/index.md) | Revise and practice for interviews. |
+| 1 | [Engineering Mastery](docs/books/01-engineering-mastery/index.md) | Learn Spark deeply, end to end (source of truth). |
+| 2 | [Interview Companion](docs/books/02-interview-companion/index.md) | Revise any topic in minutes (derived from Book 1). |
 | 3 | [Production Playbook](docs/books/03-production-playbook/index.md) | Run Spark reliably in production. |
-| 4 | [Interview Cheat Sheet](docs/books/04-interview-cheat-sheet/index.md) | Recall fast under pressure. |
 
 ## What's inside
 
 | Path | Purpose |
 | --- | --- |
 | [`docs/`](docs/) | The handbook content. Start at [`docs/index.md`](docs/index.md). |
-| [`docs/books/`](docs/books/index.md) | The four books and their tables of contents. |
+| [`docs/books/`](docs/books/index.md) | The three books and their tables of contents. |
 | [`docs/90-reference/glossary.md`](docs/90-reference/glossary.md) | Single-source glossary of terms. |
 | [`docs/adr/`](docs/adr/index.md) | Architecture Decision Records (the "why"). |
 | [`STYLE_GUIDE.md`](STYLE_GUIDE.md) | The chapter structure every lesson follows. |
@@ -62,12 +60,11 @@ spark-engineering-handbook/
 ├── .github/                   # PR/issue templates, CODEOWNERS, CI workflows
 ├── docs/                      # HANDBOOK CONTENT
 │   ├── index.md               # Home / reading map
-│   ├── books/                 # THE FOUR BOOKS (tables of contents)
+│   ├── books/                 # THE THREE BOOKS (tables of contents)
 │   │   ├── index.md           # Books map: ownership, deps, learning order
 │   │   ├── 01-engineering-mastery/
-│   │   ├── 02-interview-revision-guide/
-│   │   ├── 03-production-playbook/
-│   │   └── 04-interview-cheat-sheet/
+│   │   ├── 02-interview-companion/   # derived view of Book 1
+│   │   └── 03-production-playbook/
 │   ├── 90-reference/          # Shared glossary + quick references
 │   └── adr/                   # Architecture Decision Records
 ├── standards/                 # THE DOCUMENTATION SYSTEM

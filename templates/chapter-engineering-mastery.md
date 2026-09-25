@@ -98,7 +98,7 @@ _Placeholder — deeper trade-offs, edge cases, and design judgment._
 ## See also
 
 - _Placeholder — related chapters and the matching
-  [revision chapter](../02-interview-revision-guide/index.md)._
+  [interview companion chapter](../02-interview-companion/index.md)._
 
 ## Terms introduced
 

@@ -14,24 +14,23 @@ updated: 2026-07-09
 A long-term, versioned handbook for engineering with Apache Spark — built to
 grow, be refactored, and stay trustworthy over many months.
 
-> **Phase 2 status.** The documentation *system* (Phase 1) and the complete
-> *architecture* — four books with full tables of contents (Phase 2) — are in
-> place. The tables of contents are placeholders; Spark educational content is
-> written in later phases.
+> **Status.** The documentation *system* and the *architecture* — three books with
+> full tables of contents — are in place, and content authoring is under way
+> (Book 1 Modules 1–2; Book 2 derived companions).
 
 ## How this handbook is organized
 
-The handbook is delivered as **four complementary books** under
+The handbook is delivered as **three complementary books** under
 [`docs/books/`](books/index.md). Each has a distinct audience and a single,
 non-overlapping area of ownership so no chapter is duplicated (see
-[ADR-0002](adr/0002-four-book-architecture.md)).
+[ADR-0002](adr/0002-four-book-architecture.md) and
+[ADR-0004](adr/0004-consolidate-interview-companion.md)).
 
 | # | Book | Purpose |
 | --- | --- | --- |
-| 1 | [Engineering Mastery](books/01-engineering-mastery/index.md) | Learn Spark deeply, end to end. |
-| 2 | [Interview Revision Guide](books/02-interview-revision-guide/index.md) | Revise and practice for interviews. |
+| 1 | [Engineering Mastery](books/01-engineering-mastery/index.md) | Learn Spark deeply, end to end (source of truth). |
+| 2 | [Interview Companion](books/02-interview-companion/index.md) | Revise any topic in minutes (derived from Book 1). |
 | 3 | [Production Playbook](books/03-production-playbook/index.md) | Run Spark reliably in production. |
-| 4 | [Interview Cheat Sheet](books/04-interview-cheat-sheet/index.md) | Recall fast under pressure. |
 
 See the [books map](books/index.md) for canonical ownership, cross-book
 dependencies, and learning order. Shared reference material lives under

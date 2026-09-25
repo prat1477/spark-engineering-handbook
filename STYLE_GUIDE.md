@@ -298,7 +298,11 @@ Follow STYLE_GUIDE.md exactly:
 - [`standards/authoring-style-guide.md`](standards/authoring-style-guide.md) —
   editorial mechanics (voice, terminology, code, callouts). This guide sets the
   chapter *structure*; the authoring guide sets the *wording*.
-- [`templates/`](templates/README.md) — copy-me scaffolds per book.
+- [`templates/`](templates/README.md) — copy-me scaffolds per book. This guide
+  governs **Engineering Mastery** chapters; the
+  [Interview Companion](docs/books/02-interview-companion/index.md) is a *derived*
+  book with its own 12-section chapter contract
+  ([template](templates/chapter-interview-companion.md)).
 - [`docs/90-reference/glossary.md`](docs/90-reference/glossary.md) — the single
   source of truth for terms.
 - [`CONTRIBUTING.md`](CONTRIBUTING.md) — the contribution workflow.

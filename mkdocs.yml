@@ -123,9 +123,36 @@ nav:
           - "Module 2 — APIs & Execution Internals":
               - books/01-engineering-mastery/module-02-apis-and-execution-internals/index.md
               - Evolution of Spark APIs: books/01-engineering-mastery/module-02-apis-and-execution-internals/01-evolution-of-spark-apis.md
-      - Interview Revision Guide: books/02-interview-revision-guide/index.md
+              - RDD Execution Engine Internals: books/01-engineering-mastery/module-02-apis-and-execution-internals/02-rdd-execution-engine-internals.md
+              - Spark SQL Execution & Catalyst: books/01-engineering-mastery/module-02-apis-and-execution-internals/03-spark-sql-execution-and-catalyst.md
+              - Spark Joins & Shuffle Deep Dive: books/01-engineering-mastery/module-02-apis-and-execution-internals/04-spark-joins-and-shuffle-deep-dive.md
+              - Partitions, Memory, Dynamic Allocation & Production Debugging: books/01-engineering-mastery/module-02-apis-and-execution-internals/05-partitions-memory-dynamic-allocation-and-production-debugging.md
+              - EXPLAIN & Physical Plan Reading: books/01-engineering-mastery/module-02-apis-and-execution-internals/06-explain-and-physical-plan-reading.md
+      - Interview Companion:
+          - books/02-interview-companion/index.md
+          - "Module 1 — Spark Architecture":
+              - books/02-interview-companion/module-01-spark-architecture/index.md
+              - Why Spark: books/02-interview-companion/module-01-spark-architecture/01-why-spark.md
+              - Hadoop vs. Spark: books/02-interview-companion/module-01-spark-architecture/02-hadoop-vs-spark.md
+              - Driver, executors, and worker nodes: books/02-interview-companion/module-01-spark-architecture/03-driver-executors-and-worker-nodes.md
+              - SparkSession vs. SparkContext: books/02-interview-companion/module-01-spark-architecture/04-sparksession-vs-sparkcontext.md
+              - Lazy evaluation: books/02-interview-companion/module-01-spark-architecture/05-lazy-evaluation.md
+              - DataFrames: books/02-interview-companion/module-01-spark-architecture/06-dataframes.md
+              - Jobs, stages, and tasks: books/02-interview-companion/module-01-spark-architecture/07-jobs-stages-and-tasks.md
+              - DAG scheduler: books/02-interview-companion/module-01-spark-architecture/08-dag-scheduler.md
+              - Task scheduler: books/02-interview-companion/module-01-spark-architecture/09-task-scheduler.md
+              - End-to-end execution: books/02-interview-companion/module-01-spark-architecture/10-end-to-end-execution.md
+              - Spark UI basics: books/02-interview-companion/module-01-spark-architecture/11-spark-ui-basics.md
+              - Partitions: books/02-interview-companion/module-01-spark-architecture/12-partitions.md
+          - "Module 2 — APIs & Execution Internals":
+              - books/02-interview-companion/module-02-apis-and-execution-internals/index.md
+              - Evolution of Spark APIs: books/02-interview-companion/module-02-apis-and-execution-internals/01-evolution-of-spark-apis.md
+              - RDD Execution Engine Internals: books/02-interview-companion/module-02-apis-and-execution-internals/02-rdd-execution-engine-internals.md
+              - Spark SQL Execution & Catalyst: books/02-interview-companion/module-02-apis-and-execution-internals/03-spark-sql-execution-and-catalyst.md
+              - Spark Joins & Shuffle Deep Dive: books/02-interview-companion/module-02-apis-and-execution-internals/04-spark-joins-and-shuffle-deep-dive.md
+              - Partitions, Memory, Dynamic Allocation & Production Debugging: books/02-interview-companion/module-02-apis-and-execution-internals/05-partitions-memory-dynamic-allocation-and-production-debugging.md
+              - EXPLAIN & Physical Plan Reading: books/02-interview-companion/module-02-apis-and-execution-internals/06-explain-and-physical-plan-reading.md
       - Production Playbook: books/03-production-playbook/index.md
-      - Interview Cheat Sheet: books/04-interview-cheat-sheet/index.md
   - Reference:
       - Overview: 90-reference/index.md
       - Glossary: 90-reference/glossary.md
@@ -134,3 +161,4 @@ nav:
       - "ADR-0001: Numbered sections & MADR": adr/0001-use-numbered-sections-and-madr.md
       - "ADR-0002: Four-book architecture": adr/0002-four-book-architecture.md
       - "ADR-0003: Module/lesson content model": adr/0003-module-lesson-content-model.md
+      - "ADR-0004: Interview Companion consolidation": adr/0004-consolidate-interview-companion.md

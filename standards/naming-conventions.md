@@ -17,15 +17,15 @@ When in doubt, optimize for a stable, human-readable, lowercase slug.
 
 ## Content structure and numbering
 
-The handbook is organized into four **books** under `docs/books/`, plus shared
+The handbook is organized into three **books** under `docs/books/`, plus shared
 reference material. Book folders carry a two-digit numeric prefix
-(see [ADR-0002](../docs/adr/0002-four-book-architecture.md)):
+(see [ADR-0002](../docs/adr/0002-four-book-architecture.md) and
+[ADR-0004](../docs/adr/0004-consolidate-interview-companion.md)):
 
 ```text
 docs/books/01-engineering-mastery/
-docs/books/02-interview-revision-guide/
+docs/books/02-interview-companion/     # derived view of Book 1
 docs/books/03-production-playbook/
-docs/books/04-interview-cheat-sheet/
 docs/90-reference/                  # shared glossary + quick references
 docs/adr/                           # decision records
 ```

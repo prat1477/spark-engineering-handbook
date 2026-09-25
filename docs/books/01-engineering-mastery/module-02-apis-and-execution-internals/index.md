@@ -6,7 +6,7 @@ audience: intermediate
 tags: [module-2, apis, catalyst, execution, internals]
 owner: "@spark-handbook/maintainers"
 created: 2026-07-21
-updated: 2026-07-22
+updated: 2026-09-25
 ---
 
 # Module 2 — Spark APIs and Query Execution Internals
@@ -32,6 +32,10 @@ After this module you can explain:
 - Why [shuffle](../../../90-reference/glossary.md#shuffle) and
   [data skew](../../../90-reference/glossary.md#data-skew) dominate real-world
   performance, and how to reason about them from the Spark UI
+- How executor memory, dynamic allocation, and YARN capacity constrain the work
+  exposed by partitions
+- How to read a [physical plan](../../../90-reference/glossary.md#physical-plan)
+  (`explain()`) and confirm it with Spark UI metrics
 
 ## Pipeline at a glance
 
@@ -55,9 +59,21 @@ Each lesson maps to its canonical chapter in the
 | # | Lesson | Maps to chapter |
 | --- | --- | --- |
 | 1 | [Evolution of Spark APIs](01-evolution-of-spark-apis.md) | Ch 7 — Catalyst & Tungsten; Ch 8 — RDDs; Ch 9 — DataFrames and Datasets |
+| 2 | [RDD execution engine internals](02-rdd-execution-engine-internals.md) | Ch 5 — Execution Model; Ch 8 — RDDs; Ch 20/24 — Shuffle & skew |
+| 3 | [Spark SQL execution and Catalyst](03-spark-sql-execution-and-catalyst.md) | Ch 6 — Query Execution; Ch 7 — Catalyst & Tungsten; Ch 20 — Shuffle & Exchange |
+| 4 | [Spark joins and shuffle deep dive](04-spark-joins-and-shuffle-deep-dive.md) | Ch 20 — Shuffle & Exchange; Ch 22 — Joins; Ch 24 — Skew & AQE |
+| 5 | [Partitions, memory, dynamic allocation, and production debugging](05-partitions-memory-dynamic-allocation-and-production-debugging.md) | Ch 6 — Memory; Ch 19 — Diagnosis; Ch 20 — Partitioning; Ch 23 — Resource tuning |
+| 6 | [EXPLAIN and physical plan reading](06-explain-and-physical-plan-reading.md) | Ch 7 — Catalyst plans; Ch 19 — Diagnosis; Ch 22 — Joins (plan patterns) |
 
-_Further lessons are added here as they are authored. The next lesson covers RDD
-internals: lineage, dependencies, fault tolerance, and stage creation._
+_Further lessons are added here as they are authored. Lesson 3 is the execution
+foundation — plans, the analyzer, Catalyst, physical planning, `Exchange`, stages,
+tasks, whole-stage code generation, Tungsten, and UnsafeRow — and Lesson 4 builds
+on it to cover the most expensive thing a query does: joining large datasets, with
+the four join strategies, AQE, skew, and production disk/UI diagnosis. Lesson 5
+turns those internals into a production framework for partition sizing, memory,
+dynamic allocation, YARN constraints, and evidence-led debugging. Lesson 6 is the
+EXPLAIN / physical-plan reading skill: recognizing those operators in `explain()`
+output and pairing them with Spark UI evidence._
 
 ## Key takeaways
 
