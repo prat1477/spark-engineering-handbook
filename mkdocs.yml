@@ -15,6 +15,8 @@
 # ---------------------------------------------------------------------------
 
 site_name: Spark Engineering Handbook
+site_url: https://prat1477.github.io/spark-engineering-handbook/
+repo_url: https://github.com/prat1477/spark-engineering-handbook
 site_description: A long-term, versioned handbook for engineering with Apache Spark.
 site_author: Spark Engineering Handbook contributors
 copyright: "CC BY 4.0 — Spark Engineering Handbook contributors"
